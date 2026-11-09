@@ -58,7 +58,9 @@ export function CareerApplicationForm({ selectedVacancyId }: CareerApplicationFo
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const router = useRouter()
   const { toast } = useToast()
-  const { vacancies: dropdownVacancies, isLoading: vacanciesLoading } = useVacancies({ featured: false })
+  // The application dropdown should include every published, active vacancy.
+  // Omitting the featured filter prevents featured vacancies from being excluded.
+  const { vacancies: dropdownVacancies, isLoading: vacanciesLoading } = useVacancies()
   const { vacancies: featuredVacancies } = useVacancies({ featured: true })
   const [submitting, setSubmitting] = useState(false)
   const [uploadingCV, setUploadingCV] = useState(false)
