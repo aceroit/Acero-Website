@@ -88,10 +88,10 @@ export function StatsDisplay({
   const { appearance } = useAppearance()
   const spacing = useMemo(() => getSpacingValues(appearance), [appearance])
 
-  // Make stats responsive: on mobile show compact two-column cards, then expand on larger screens
-  const gridCols = columns === 4 
-    ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-4" 
-    : "grid-cols-1 sm:grid-cols-3"
+  // Keep the statistics compact on mobile, then expand to the configured desktop layout.
+  const gridCols = columns === 4
+    ? "grid-cols-2 sm:grid-cols-2 md:grid-cols-4"
+    : "grid-cols-2 sm:grid-cols-3"
 
   return (
     <section
@@ -106,10 +106,7 @@ export function StatsDisplay({
           className={cn("grid", spacing.gridGap, gridCols)}
         >
           {stats.map((stat, index) => {
-            const valueSizeClass =
-              index === 2
-                ? "text-3xl sm:text-[2.35rem] md:text-[2.75rem]"
-                : "text-3xl sm:text-4xl md:text-5xl"
+            const valueSizeClass = "text-4xl sm:text-[3.75rem]"
 
             return (
               <motion.div
@@ -117,40 +114,35 @@ export function StatsDisplay({
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className={stat.sublabel ? "pt-8 sm:pt-4" : ""}
               >
-              {/* Premium Card with Floating Red Banner */}
-              <div className="relative h-full min-h-[156px] rounded-xl border border-border bg-card shadow-lg sm:min-h-[184px]">
-                {/* Floating Red Banner - positioned half outside the card */}
-                {stat.sublabel && (
-                  <div className="absolute -top-5 left-1/2 z-10 w-[calc(100%-2rem)] max-w-[132px] -translate-x-1/2 sm:inset-x-3 sm:left-auto sm:w-auto sm:max-w-none sm:translate-x-0">
-                    <div className="rounded-md bg-steel-red px-3 py-2 shadow-lg text-center sm:px-4 sm:py-2.5">
-                      <p className="text-[11px] font-semibold leading-snug text-white sm:text-sm">
-                        {stat.sublabel}
-                      </p>
-                    </div>
-                  </div>
-                )}
-                {/* Content */}
-                <div className={cn(
-                  "px-4 pb-5 text-center sm:px-6 sm:pb-6",
-                  stat.sublabel ? "pt-14 sm:pt-8" : "pt-6 sm:pt-6",
-                )}>
+              <div className="relative h-full min-h-[180px] rounded-xl border border-border bg-card shadow-lg sm:min-h-[252px]">
+                <div className="relative h-full min-h-[180px] sm:min-h-[252px]">
+                  {stat.sublabel && (
+                    <p className="absolute inset-x-0 top-5 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-steel-red sm:top-7 sm:text-[0.9rem] sm:tracking-[0.18em]">
+                      {stat.sublabel}
+                    </p>
+                  )}
                   {stat.icon && (
-                    <div className="mb-4 flex justify-center">
+                    <div className="absolute left-1/2 top-12 -translate-x-1/2 sm:top-20">
                       <div className="rounded-full bg-gradient-to-br from-steel-red/10 to-steel-red/5 p-3">
                         {stat.icon}
                       </div>
                     </div>
                   )}
-                  <div className="mb-2 sm:mb-3">
-                    <p className={cn("font-extrabold leading-none text-foreground", valueSizeClass)}>
-                      <AnimatedCounter value={stat.value} isInView={isInView} />
-                    </p>
-                  </div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-foreground sm:text-sm sm:tracking-[0.32em] md:text-base">
-                    {stat.label}
+                  <p className={cn(
+                    "absolute left-1/2 top-12 -translate-x-1/2 text-center font-extrabold leading-none text-foreground sm:top-[4.75rem]",
+                    valueSizeClass,
+                  )}>
+                    <AnimatedCounter value={stat.value} isInView={isInView} />
                   </p>
+                  <div className="absolute inset-x-0 bottom-5 flex flex-col items-center sm:bottom-7">
+                    <div className="inline-flex flex-col items-stretch">
+                      <p className="whitespace-nowrap text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground sm:text-[1.15rem] sm:tracking-[0.22em]">
+                        {stat.label}
+                      </p>
+                      <span aria-hidden="true" className="mt-3 block h-[2px] w-full bg-steel-red sm:mt-4" />
+                    </div>
+                  </div>
                 </div>
               </div>
               </motion.div>
