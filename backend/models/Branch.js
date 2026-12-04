@@ -8,6 +8,14 @@ const branchSchema = new mongoose.Schema({
         trim: true,
         index: true
     },
+    // Optional title shown in the Contact Us head-office section.
+    // Examples: "Global Head Office" or "India Head Office".
+    officeTitle: {
+        type: String,
+        trim: true,
+        default: null,
+        maxlength: 200
+    },
     googleLink: {
         type: String,
         required: [true, 'Google link is required'],
@@ -181,6 +189,22 @@ branchSchema.statics.getPublished = async function(filters = {}) {
     };
     
     return await this.find(query)
+        .populate('country', 'name code')
+        .populate('manager', 'firstName lastName email')
+        .sort({ order: 1, isHeadOffice: -1, branchName: 1 });
+};
+
+// Contact page branches include featured locations and all published head offices.
+// Head-office visibility should not depend on the separate Featured flag.
+branchSchema.statics.getPublishedForContact = async function() {
+    return await this.find({
+        status: 'published',
+        isActive: true,
+        $or: [
+            { featured: true },
+            { isHeadOffice: true }
+        ]
+    })
         .populate('country', 'name code')
         .populate('manager', 'firstName lastName email')
         .sort({ order: 1, isHeadOffice: -1, branchName: 1 });

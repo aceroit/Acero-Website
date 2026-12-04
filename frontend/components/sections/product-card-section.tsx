@@ -35,6 +35,7 @@ export function ProductCardSection({
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const { appearance } = useAppearance()
   const spacing = useMemo(() => getSpacingValues(appearance), [appearance])
+  const resolvedImageAlt = imageAlt?.trim() || title.trim() || "Acero Building Systems"
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -85,7 +86,7 @@ export function ProductCardSection({
           >
             <Image
               src={image}
-              alt={imageAlt}
+              alt={resolvedImageAlt}
               fill
               loading="lazy"
               className="object-cover transition-transform duration-700 hover:scale-105"

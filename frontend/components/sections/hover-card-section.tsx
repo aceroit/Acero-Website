@@ -115,7 +115,7 @@ export function HoverCardSection({
                 <div className="relative aspect-square md:aspect-[4/3] overflow-hidden rounded-lg border border-border bg-card transition-all hover:border-steel-red/50">
                   <Image
                     src={card.image}
-                    alt={card.imageAlt}
+                    alt={card.imageAlt?.trim() || card.title || "Acero Building Systems"}
                     fill
                     loading="lazy"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -183,7 +183,7 @@ export function HoverCardSection({
               <div className="relative flex min-h-[200px] w-full items-center justify-center overflow-hidden rounded-lg lg:min-h-[300px] lg:max-h-[70vh]">
                 <Image
                   src={selectedCard.image}
-                  alt={selectedCard.imageAlt}
+                  alt={selectedCard.imageAlt?.trim() || selectedCard.title || "Acero Building Systems"}
                   fill
                   className="object-contain"
                   sizes="(max-width: 768px) 100vw, 800px"

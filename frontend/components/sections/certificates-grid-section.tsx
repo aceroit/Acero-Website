@@ -115,7 +115,7 @@ export function CertificatesGridSection({
                   <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-secondary">
                     <Image
                       src={certificate.image}
-                      alt={certificate.imageAlt}
+                      alt={certificate.imageAlt?.trim() || certificate.name || "Acero Building Systems"}
                       fill
                       loading="lazy"
                       className="object-contain"

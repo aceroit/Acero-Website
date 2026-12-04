@@ -13,12 +13,17 @@ import { useAppearance } from "@/hooks/use-appearance"
 import { getSpacingValues } from "@/utils/spacing"
 import { cn } from "@/lib/utils"
 import type { PageResponse } from "@/lib/api/types"
+import type { CountryWithBranches } from "@/services/branch.service"
 
 interface ContactUsPageClientProps {
   initialData?: PageResponse | null
+  initialBranches?: CountryWithBranches[]
 }
 
-export default function ContactUsPageClient({ initialData }: ContactUsPageClientProps) {
+export default function ContactUsPageClient({
+  initialData,
+  initialBranches,
+}: ContactUsPageClientProps) {
   const { sections } = usePage("contact-us", initialData)
   const heroSection = sections.find((s) => s.sectionTypeSlug === "hero_image")
   const heroImage = heroSection?.content?.image as string | undefined
@@ -33,7 +38,7 @@ export default function ContactUsPageClient({ initialData }: ContactUsPageClient
 
         <section className={cn("border-t border-border bg-background", spacing.sectionPadding)}>
           <div className={cn("mx-auto px-6 lg:px-8", spacing.containerMaxWidth)}>
-            <HeadOfficeSection />
+            <HeadOfficeSection initialBranches={initialBranches} />
           </div>
         </section>
 

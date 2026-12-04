@@ -41,6 +41,7 @@ export function ImageDisplaySection({
   const { appearance } = useAppearance()
   const spacing = useMemo(() => getSpacingValues(appearance), [appearance])
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const resolvedImageAlt = imageAlt?.trim() || title?.trim() || "Acero Building Systems"
 
   const hasMobileClickFeature = mobileImage && mobilePopupImage
 
@@ -95,7 +96,7 @@ export function ImageDisplaySection({
           <div className={cn("relative aspect-[16/9] w-full bg-transparent", hasMobileClickFeature ? "hidden md:block" : "")}>
             <Image
               src={image}
-              alt={imageAlt}
+              alt={resolvedImageAlt}
               fill
               loading="lazy"
               className="object-cover"
@@ -112,7 +113,7 @@ export function ImageDisplaySection({
             >
               <Image
                 src={mobileImage}
-                alt={imageAlt}
+                alt={resolvedImageAlt}
                 width={800}
                 height={400}
                 loading="lazy"
@@ -148,7 +149,7 @@ export function ImageDisplaySection({
             <div className="relative w-full">
               <Image
                 src={mobilePopupImage}
-                alt={imageAlt}
+                alt={resolvedImageAlt}
                 width={1200}
                 height={1600}
                 className="w-full h-auto"

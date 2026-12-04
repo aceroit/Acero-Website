@@ -76,7 +76,7 @@ export function ImageModalGallery({
                 <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-card transition-all hover:border-steel-red/50">
                   <Image
                     src={item.image}
-                    alt={item.imageAlt}
+                    alt={item.imageAlt?.trim() || item.title || "Acero Building Systems"}
                     fill
                     loading="lazy"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -106,7 +106,7 @@ export function ImageModalGallery({
               <div className="relative w-full min-h-[300px] max-h-[70vh] overflow-hidden rounded-lg flex items-center justify-center">
                 <Image
                   src={selectedItem.image}
-                  alt={selectedItem.imageAlt}
+                  alt={selectedItem.imageAlt?.trim() || selectedItem.title || "Acero Building Systems"}
                   fill
                   className="object-contain"
                   sizes="(max-width: 768px) 100vw, 800px"

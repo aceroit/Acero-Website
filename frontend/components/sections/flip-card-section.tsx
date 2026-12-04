@@ -111,7 +111,7 @@ export function FlipCardSection({
                     <div className="relative h-full w-full overflow-hidden rounded-lg bg-secondary">
                       <Image
                         src={card.image}
-                        alt={card.imageAlt}
+                        alt={card.imageAlt?.trim() || card.title || "Acero Building Systems"}
                         fill
                         loading="lazy"
                         className="object-contain transition-transform duration-700 group-hover:scale-105"

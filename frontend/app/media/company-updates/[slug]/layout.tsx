@@ -1,6 +1,10 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { getCompanyUpdateBySlug } from "@/services/company-update.service"
+import {
+  ArticleStructuredData,
+  BreadcrumbStructuredData,
+} from "@/components/structured-data"
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://acero.ae").replace(/\/$/, "")
 const DEFAULT_TITLE = "Company Update | Acero Building Systems"
@@ -47,6 +51,35 @@ export async function generateMetadata({
   }
 }
 
-export default function CompanyUpdateSlugLayout({ children }: { children: ReactNode }) {
-  return children
+export default async function CompanyUpdateSlugLayout({
+  children,
+  params,
+}: {
+  children: ReactNode
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const update = await getCompanyUpdateBySlug(slug)
+
+  return (
+    <>
+      {update ? (
+        <>
+          <BreadcrumbStructuredData
+            segments={["media", "company-updates", slug]}
+            currentLabel={update.title}
+          />
+          <ArticleStructuredData
+            slug={slug}
+            title={update.metaTitle || update.title}
+            description={update.metaDescription || update.shortDescription || update.description}
+            image={update.metaImage || update.featureImage || update.banner}
+            datePublished={update.publishedAt || update.eventDate || update.createdAt}
+            dateModified={update.updatedAt}
+          />
+        </>
+      ) : null}
+      {children}
+    </>
+  )
 }

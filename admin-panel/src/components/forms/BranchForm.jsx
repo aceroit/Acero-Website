@@ -93,6 +93,7 @@ const BranchForm = ({
       phone: values.phone?.trim() || null,
       alternatePhone: values.alternatePhone?.trim() || null,
       address: values.address?.trim() || null,
+      officeTitle: values.officeTitle?.trim() || null,
       workingHours: values.workingHours?.trim() || null,
       manager: values.manager || null,
       featured: values.featured !== undefined ? values.featured : false,
@@ -132,6 +133,19 @@ const BranchForm = ({
           <Input
             placeholder="Enter branch name"
             size="large"
+          />
+        </Form.Item>
+
+        <Form.Item
+          name="officeTitle"
+          label="Contact Page Office Title"
+          tooltip="Displayed as the heading for this head office on the Contact Us page"
+          extra="Examples: Global Head Office or India Head Office"
+        >
+          <Input
+            placeholder="e.g. Global Head Office"
+            size="large"
+            maxLength={200}
           />
         </Form.Item>
 
@@ -259,11 +273,13 @@ const BranchForm = ({
           <Form.Item
             name="workingHours"
             label="Working Hours"
-            tooltip="e.g., 'Mon-Fri: 9AM-5PM'"
+            tooltip="Enter the time and days on separate lines"
           >
-            <Input
-              placeholder="Enter working hours"
+            <TextArea
+              placeholder={'8:00 AM - 5:30 PM\nMonday - Friday'}
               size="large"
+              rows={2}
+              autoSize={{ minRows: 2, maxRows: 4 }}
             />
           </Form.Item>
         </div>

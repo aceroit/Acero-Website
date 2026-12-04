@@ -1202,7 +1202,7 @@ router.get('/branches', async (req, res) => {
             'public-branches',
             'Published branches retrieved successfully',
             async () => {
-                const branches = await Branch.getPublished();
+                const branches = await Branch.getPublishedForContact();
 
                 const withCountry = Array.isArray(branches)
                     ? branches.filter((b) => b.country != null)

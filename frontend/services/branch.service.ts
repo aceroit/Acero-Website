@@ -10,6 +10,7 @@ import { API_ENDPOINTS } from '@/lib/api/endpoints'
 interface ApiBranch {
   _id: string
   branchName: string
+  officeTitle?: string | null
   googleLink: string
   country?: { name: string; code: string }
   city: string
@@ -19,18 +20,23 @@ interface ApiBranch {
   phone?: string | null
   logo?: { url?: string | null } | null
   coordinates?: { lat?: number | null; lng?: number | null } | null
+  workingHours?: string | null
+  isHeadOffice?: boolean
 }
 
 /** UI branch shape (used by BranchSelectorSection and BranchAccordionItem) */
 export interface Branch {
   _id: string
   name: string
+  officeTitle: string
   location: string
   country: string
   countryCode: string
   email: string
   phone: string
   address: string
+  workingHours: string
+  isHeadOffice: boolean
   logo?: string | null
   googleLink: string
   coordinates?: { lat: number; lng: number } | null
@@ -107,12 +113,15 @@ function transformBranch(api: ApiBranch): Branch {
   return {
     _id: api._id,
     name: api.branchName,
+    officeTitle: api.officeTitle ?? '',
     location,
     country: api.country?.name ?? '',
     countryCode: api.country?.code ?? '',
     email: api.email ?? '',
     phone: api.phone ?? '',
     address: api.address ?? '',
+    workingHours: api.workingHours ?? '',
+    isHeadOffice: api.isHeadOffice ?? false,
     logo: api.logo?.url ?? null,
     googleLink: api.googleLink,
     coordinates: savedCoordinates || extractCoordinatesFromGoogleLink(api.googleLink),

@@ -39,5 +39,17 @@ export function useBranches() {
     fetchBranches()
   }, [fetchBranches])
 
+  // Refresh branch visibility after an admin publishes or edits an office.
+  useEffect(() => {
+    const handleFocus = () => {
+      branchesCache = null
+      branchesCacheTime = 0
+      fetchBranches()
+    }
+
+    window.addEventListener('focus', handleFocus)
+    return () => window.removeEventListener('focus', handleFocus)
+  }, [fetchBranches])
+
   return { countries, isLoading, error, refetch: fetchBranches }
 }
