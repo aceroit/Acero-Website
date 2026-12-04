@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { getProjectsByBuildingType } from "@/services/project.service"
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://acerogroup.co").replace(/\/$/, "")
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://acero.ae").replace(/\/$/, "")
 
 function formatSlug(value: string): string {
   return value

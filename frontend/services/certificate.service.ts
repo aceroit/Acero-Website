@@ -2,12 +2,8 @@ import { apiGet } from '@/lib/api/client'
 import { normalizeCmsAssetUrls } from '@/utils/cms-asset-url'
 
 export interface CertificateResponse {
-  success: boolean
-  message: string
-  data: {
-    certifications: Certificate[]
-    count: number
-  }
+  certifications: Certificate[]
+  count: number
 }
 
 export interface Certificate {

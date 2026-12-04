@@ -44,7 +44,11 @@ export async function apiRequest<T>(
       const errorData = await response.json().catch(() => ({
         message: `HTTP error! status: ${response.status}`,
       }))
-      throw new Error(errorData.message || 'API request failed')
+      return {
+        success: false,
+        message: errorData.message || 'API request failed',
+        status: response.status,
+      }
     }
 
     const data: ApiResponse<T> = await response.json()

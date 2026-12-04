@@ -20,6 +20,7 @@ export interface Industry {
   name: string
   slug: string
   projectCount: number
+  logo?: string | null
 }
 
 export interface BuildingType {
@@ -27,6 +28,7 @@ export interface BuildingType {
   slug: string
   projectCount: number
   projects: Project[]
+  image?: string | null
 }
 
 export interface FilterOptions {

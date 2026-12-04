@@ -1,4 +1,5 @@
 import { apiPost } from '@/lib/api/client'
+import type { ApiResponse } from '@/lib/api/types'
 import { normalizeCmsAssetUrls } from '@/utils/cms-asset-url'
 
 export interface CVFile {
@@ -27,11 +28,7 @@ export interface ApplicationData {
 }
 
 export interface ApplicationResponse {
-  success: boolean
-  message: string
-  data: {
-    applicationId: string
-  }
+  applicationId: string
 }
 
 /**
@@ -69,7 +66,7 @@ export async function uploadCV(file: File): Promise<CVFile> {
  */
 export async function submitApplication(
   applicationData: ApplicationData
-): Promise<ApplicationResponse> {
+): Promise<ApiResponse<ApplicationResponse>> {
   try {
     const response = await apiPost<ApplicationResponse>(
       '/api/public/applications',

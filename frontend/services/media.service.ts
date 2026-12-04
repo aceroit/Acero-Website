@@ -1,12 +1,8 @@
 import { apiGet } from '@/lib/api/client'
 
 export interface VideoResponse {
-  success: boolean
-  message: string
-  data: {
-    videos: Video[]
-    count: number
-  }
+  videos: Video[]
+  count: number
 }
 
 export interface Video {

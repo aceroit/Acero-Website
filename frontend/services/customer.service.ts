@@ -2,12 +2,8 @@ import { apiGet } from '@/lib/api/client'
 import { normalizeCmsAssetUrls } from '@/utils/cms-asset-url'
 
 export interface CustomerResponse {
-  success: boolean
-  message: string
-  data: {
-    customers: Customer[]
-    count: number
-  }
+  customers: Customer[]
+  count: number
 }
 
 export interface Customer {

@@ -2,12 +2,8 @@ import { apiGet } from '@/lib/api/client'
 import { normalizeCmsAssetUrls } from '@/utils/cms-asset-url'
 
 export interface BrochureResponse {
-  success: boolean
-  message: string
-  data: {
-    brochures: Brochure[]
-    count: number
-  }
+  brochures: Brochure[]
+  count: number
 }
 
 export interface Brochure {

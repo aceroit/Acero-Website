@@ -1,4 +1,5 @@
 import { apiPost } from '@/lib/api/client'
+import type { ApiResponse } from '@/lib/api/types'
 
 export interface EnquiryData {
   purpose: 'general' | 'sales' | 'support' | 'partnership' | 'other'
@@ -24,11 +25,7 @@ export interface GetQuoteData {
 }
 
 export interface EnquiryResponse {
-  success: boolean
-  message: string
-  data: {
-    enquiryId: string
-  }
+  enquiryId: string
 }
 
 /**
@@ -36,7 +33,7 @@ export interface EnquiryResponse {
  */
 export async function submitEnquiry(
   enquiryData: EnquiryData
-): Promise<EnquiryResponse> {
+): Promise<ApiResponse<EnquiryResponse>> {
   try {
     const response = await apiPost<EnquiryResponse>(
       '/api/public/enquiries',
@@ -59,7 +56,7 @@ export async function submitEnquiry(
  */
 export async function submitGetQuote(
   quoteData: GetQuoteData
-): Promise<EnquiryResponse> {
+): Promise<ApiResponse<EnquiryResponse>> {
   try {
     const response = await apiPost<EnquiryResponse>(
       '/api/public/get-quote',

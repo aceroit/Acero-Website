@@ -126,6 +126,58 @@ router.get('/pages/tree', async (req, res) => {
 });
 
 /**
+ * GET /api/public/sitemap - Get published URLs and modification dates for the sitemap
+ * No authentication required
+ * Returns URL data only; drafts, inactive records and unpublished content are excluded.
+ */
+router.get('/sitemap', async (req, res) => {
+    try {
+        const [pages, projects, companyUpdates] = await Promise.all([
+            Page.find({ status: 'published', isActive: true })
+                .select('path updatedAt')
+                .lean(),
+            Project.find({ status: 'published', isActive: true })
+                .select('industry buildingType updatedAt')
+                .populate('industry', 'slug')
+                .populate('buildingType', 'slug')
+                .lean(),
+            CompanyUpdate.find({ status: 'published', isActive: true })
+                .select('slug updatedAt')
+                .lean()
+        ]);
+
+        const projectPathMap = new Map();
+        projects.forEach((project) => {
+            const industrySlug = project.industry?.slug;
+            const buildingTypeSlug = project.buildingType?.slug;
+
+            if (!industrySlug || !buildingTypeSlug) {
+                return;
+            }
+
+            const path = `/projects/${industrySlug}/${buildingTypeSlug}`;
+            const current = projectPathMap.get(path);
+
+            if (!current || new Date(project.updatedAt) > new Date(current.lastModified)) {
+                projectPathMap.set(path, {
+                    path,
+                    lastModified: project.updatedAt
+                });
+            }
+        });
+
+        return successResponse(res, 200, 'Sitemap data retrieved successfully', {
+            pages,
+            projectPages: Array.from(projectPathMap.values()),
+            companyUpdates
+        });
+    } catch (error) {
+        console.error('Error in public getSitemapData:', error);
+        return errorResponse(res, 500, 'Failed to retrieve sitemap data');
+    }
+});
+
+/**
  * GET /api/public/pages/slug/:slug - Get published page by slug with sections
  * No authentication required
  */

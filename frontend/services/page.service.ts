@@ -22,10 +22,14 @@ export async function getPageBySlug(slug: string): Promise<PageResponse | null> 
       return normalizeCmsAssetUrls(response.data)
     }
 
-    return null
+    if (response.status === 404) {
+      return null
+    }
+
+    throw new Error(response.message || `Failed to fetch page with slug "${slug}"`)
   } catch (error) {
     console.error('Error fetching page by slug:', error)
-    return null
+    throw error
   }
 }
 
@@ -43,9 +47,13 @@ export async function getPageByPath(path: string): Promise<PageResponse | null> 
       return normalizeCmsAssetUrls(response.data)
     }
 
-    return null
+    if (response.status === 404) {
+      return null
+    }
+
+    throw new Error(response.message || `Failed to fetch page at path "${path}"`)
   } catch (error) {
     console.error('Error fetching page by path:', error)
-    return null
+    throw error
   }
 }

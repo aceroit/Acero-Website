@@ -62,20 +62,6 @@ export function HeroImageSection({
         {overlay && (
           <div className="absolute inset-0" style={heroOverlayStyle} />
         )}
-        {title && (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="relative z-10 text-center px-4"
-            >
-              <h1 className="text-4xl font-extrabold uppercase tracking-tight text-steel-white">
-                {title}
-              </h1>
-            </motion.div>
-          </div>
-        )}
       </div>
 
       {/* Desktop: fixed-height banner. Designed artwork can use contain so key text is not cropped. */}
@@ -103,21 +89,21 @@ export function HeroImageSection({
         {overlay && (
           <div className="absolute inset-0" style={heroOverlayStyle} />
         )}
-        {title && (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="relative z-10 text-center px-4"
-            >
-              <h1 className="text-6xl font-extrabold uppercase tracking-tight text-steel-white lg:text-7xl xl:text-8xl">
-                {title}
-              </h1>
-            </motion.div>
-          </div>
-        )}
       </div>
+
+      {/* One semantic H1 is shared across mobile and desktop layouts. */}
+      {title && (
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="px-4 text-center text-4xl font-extrabold uppercase tracking-tight text-steel-white md:text-6xl lg:text-7xl xl:text-8xl"
+          >
+            {title}
+          </motion.h1>
+        </div>
+      )}
     </section>
   )
 }

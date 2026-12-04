@@ -7,6 +7,7 @@ import { AppearanceProvider } from "@/components/appearance-provider"
 import { SmoothScroll } from "@/components/smooth-scroll"
 import { Toaster } from "@/components/ui/toaster"
 import { ScrollToTop, RouteScrollToTop } from "@/components/scroll-to-top"
+import { GlobalStructuredData } from "@/components/structured-data"
 import "./globals.css"
 
 const inter = Inter({
@@ -65,6 +66,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="font-sans antialiased bg-background text-foreground">
+        <GlobalStructuredData />
         <ThemeProvider defaultTheme="light" storageKey="acero-theme">
           <AppearanceProvider>
           <RouteScrollToTop />

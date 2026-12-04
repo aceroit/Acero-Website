@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { getCompanyUpdateBySlug } from "@/services/company-update.service"
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://acerogroup.co").replace(/\/$/, "")
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://acero.ae").replace(/\/$/, "")
 const DEFAULT_TITLE = "Company Update | Acero Building Systems"
 const DEFAULT_DESCRIPTION = "Stay updated with the latest Acero Building Systems news, announcements, and milestones."
 

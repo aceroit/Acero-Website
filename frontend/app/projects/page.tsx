@@ -58,6 +58,14 @@ function ProjectsContent() {
   const otherSections = sections.filter(
     (s) => s.sectionTypeSlug !== "hero_image" && s.sectionTypeSlug !== "projects_grid_with_filters"
   )
+  const projectsGridTitle =
+    typeof projectsGridSection?.content?.title === "string"
+      ? projectsGridSection.content.title
+      : ""
+  const projectsGridSubtitle =
+    typeof projectsGridSection?.content?.subtitle === "string"
+      ? projectsGridSection.content.subtitle
+      : ""
 
   return (
     <>
@@ -74,14 +82,14 @@ function ProjectsContent() {
             {projectsGridSection && (
               <section className={cn("border-t border-border bg-background", spacing.sectionPadding)}>
                 <div className={cn("mx-auto px-6 lg:px-8", spacing.containerMaxWidth)}>
-                  {projectsGridSection.content?.title && (
+                  {projectsGridTitle && (
                     <div className="mb-12 text-center">
                       <h2 className="mb-4 text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-                        {projectsGridSection.content.title as string}
+                        {projectsGridTitle}
                       </h2>
-                      {projectsGridSection.content.subtitle && (
+                      {projectsGridSubtitle && (
                         <p className="mx-auto max-w-3xl text-lg leading-relaxed text-muted-foreground">
-                          {projectsGridSection.content.subtitle as string}
+                          {projectsGridSubtitle}
                         </p>
                       )}
                     </div>

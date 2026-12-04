@@ -3,12 +3,8 @@ import { API_ENDPOINTS } from '@/lib/api/endpoints'
 import { normalizeCmsAssetUrls } from '@/utils/cms-asset-url'
 
 export interface CompanyUpdateResponse {
-  success: boolean
-  message: string
-  data: {
-    companyUpdates: CompanyUpdate[]
-    count: number
-  }
+  companyUpdates: CompanyUpdate[]
+  count: number
 }
 
 export interface CompanyUpdate {
@@ -128,7 +124,7 @@ export async function getCompanyUpdates(): Promise<CompanyUpdate[]> {
  */
 export async function getCompanyUpdateBySlug(slug: string): Promise<CompanyUpdate | null> {
   try {
-    const response = await apiGet<{ success: boolean; message: string; data: { companyUpdate: CompanyUpdate } }>(
+    const response = await apiGet<{ companyUpdate: CompanyUpdate }>(
       `/api/public/company-updates/slug/${slug}`
     )
 

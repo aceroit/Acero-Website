@@ -4,9 +4,14 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { SectionRenderer } from "@/components/sections/section-renderer"
 import { usePage } from "@/hooks/use-page"
+import type { PageResponse } from "@/lib/api/types"
 
-export default function HomePageClient() {
-  const { sections, isLoading, error } = usePage('home')
+interface HomePageClientProps {
+  initialData?: PageResponse | null
+}
+
+export default function HomePageClient({ initialData }: HomePageClientProps) {
+  const { sections, isLoading, error } = usePage('home', initialData)
 
   return (
     <>

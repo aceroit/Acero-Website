@@ -16,14 +16,25 @@ let pageCache: Record<string, PageResponse | null> = {}
 let pageCacheTime: Record<string, number> = {}
 const CACHE_DURATION = 5 * 60 * 1000 // 5 minutes
 
-export function usePage(slug: string): UsePageReturn {
+export function usePage(slug: string, initialData?: PageResponse | null): UsePageReturn {
   const cacheKey = slug
-  const [page, setPage] = useState<Page | null>(pageCache[cacheKey]?.page || null)
-  const [sections, setSections] = useState<Section[]>(pageCache[cacheKey]?.sections || [])
-  const [isLoading, setIsLoading] = useState(!pageCache[cacheKey])
+  const initialCache = pageCache[cacheKey] || initialData || null
+  const [page, setPage] = useState<Page | null>(initialCache?.page || null)
+  const [sections, setSections] = useState<Section[]>(initialCache?.sections || [])
+  const [isLoading, setIsLoading] = useState(!initialCache)
   const [error, setError] = useState<Error | null>(null)
 
   useEffect(() => {
+    // Seed the client cache from server-rendered data so the first HTML response
+    // already contains the published page content.
+    if (initialData && !pageCache[cacheKey]) {
+      pageCache[cacheKey] = initialData
+      pageCacheTime[cacheKey] = Date.now()
+      setPage(initialData.page || null)
+      setSections(initialData.sections || [])
+      setIsLoading(false)
+    }
+
     // Use cache if available and not expired
     const now = Date.now()
     if (pageCache[cacheKey] && now - (pageCacheTime[cacheKey] || 0) < CACHE_DURATION) {
@@ -56,7 +67,7 @@ export function usePage(slug: string): UsePageReturn {
       .finally(() => {
         setIsLoading(false)
       })
-  }, [slug, cacheKey])
+  }, [slug, cacheKey, initialData])
 
   return { page, sections, isLoading, error }
 }

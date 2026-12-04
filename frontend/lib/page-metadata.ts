@@ -4,7 +4,7 @@ import { getCmsAssetUrl, getSiteUrl } from "@/utils/cms-asset-url"
 
 const DEFAULT_TITLE = "Acero | Steel Building Manufacturer |Global | PEB | Engineering Services"
 const DEFAULT_DESCRIPTION = "Acero designs, manufactures and supplies custom pre-engineered steel buildings, conventional steel buildings, racking systems, porta cabins and steel building accessories, from our UAE and India. Serving over 100 countries with a capacity of 150,000 MT/year."
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://acerogroup.co").replace(/\/$/, "")
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://acero.ae").replace(/\/$/, "")
 
 function parseKeywords(metaKeywords?: string | null): string[] | undefined {
   if (!metaKeywords) return undefined

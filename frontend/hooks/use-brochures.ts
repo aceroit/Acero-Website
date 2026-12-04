@@ -15,9 +15,10 @@ let brochuresCache: Brochure[] | null = null
 let brochuresCacheTime: number = 0
 const CACHE_DURATION = 5 * 60 * 1000 // 5 minutes
 
-export function useBrochures(): UseBrochuresReturn {
-  const [brochures, setBrochures] = useState<Brochure[]>(brochuresCache || [])
-  const [isLoading, setIsLoading] = useState(!brochuresCache)
+export function useBrochures(initialBrochures: Brochure[] = []): UseBrochuresReturn {
+  const initialData = brochuresCache || (initialBrochures.length > 0 ? initialBrochures : null)
+  const [brochures, setBrochures] = useState<Brochure[]>(initialData || [])
+  const [isLoading, setIsLoading] = useState(!initialData)
   const [error, setError] = useState<string | null>(null)
 
   const fetchBrochures = useCallback(async () => {
@@ -48,8 +49,16 @@ export function useBrochures(): UseBrochuresReturn {
   }, [])
 
   useEffect(() => {
+    if (!brochuresCache && initialBrochures.length > 0) {
+      brochuresCache = initialBrochures
+      brochuresCacheTime = Date.now()
+      setBrochures(initialBrochures)
+      setIsLoading(false)
+      return
+    }
+
     fetchBrochures()
-  }, [fetchBrochures])
+  }, [fetchBrochures, initialBrochures])
 
   return {
     brochures,

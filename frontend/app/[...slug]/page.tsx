@@ -6,6 +6,7 @@ import { SectionRenderer } from '@/components/sections/section-renderer'
 import { getPageByPath, getPageBySlug } from '@/services/page.service'
 import type { PageResponse } from '@/lib/api/types'
 import { getCmsAssetUrl, getSiteUrl } from '@/utils/cms-asset-url'
+import { BreadcrumbStructuredData } from '@/components/structured-data'
 
 type DynamicPageProps = {
   params: Promise<{ slug: string[] }>
@@ -76,6 +77,7 @@ export default async function DynamicCMSPage({ params }: DynamicPageProps) {
   return (
     <>
       <Header />
+      <BreadcrumbStructuredData segments={slug} currentLabel={data.page.title} />
       <main className="min-h-screen bg-background">
         <SectionRenderer sections={sections} />
       </main>

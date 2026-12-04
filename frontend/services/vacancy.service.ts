@@ -21,12 +21,8 @@ export interface Vacancy {
 }
 
 export interface VacancyResponse {
-  success: boolean
-  message: string
-  data: {
-    vacancies: Vacancy[]
-    count: number
-  }
+  vacancies: Vacancy[]
+  count: number
 }
 
 export interface VacancyQueryOptions {
